@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>同桌 · 远程画板</title>
+<link rel="stylesheet" href="/viewer.css">
+<main hidden><video muted autoplay playsinline></video><canvas id="board" width="2560" height="1440"></canvas><canvas id="still" width="0" height="0" hidden aria-hidden="true"></canvas><canvas id="buckets" width="2560" height="1440" style="pointer-events:none"></canvas></main>
+<div id="dock" hidden>
+ <div id="bar" role="toolbar" aria-label="远程画板">
+  <div class="modeRow" role="group" aria-label="模式">
+   <button class="grip" title="拖动工具栏 · 双击归位" data-i="grip"></button>
+   <div class="modes">
+    <button data-tool="pen" title="交流模式 · 再点调整粗细" data-i="pen" aria-pressed="false">交流模式</button>
+    <button data-tool="bucket" title="解谜模式 · 按 E 发送解法" data-i="bucket" aria-pressed="true">解谜模式</button>
+   </div>
+   <span class="arrows" title="左右键切换模式"><kbd>←</kbd><kbd>→</kbd></span>
+  </div>
+  <div id="puzzleRow" role="group" aria-label="解谜工具">
+   <button id="freeze" data-i="freeze" aria-pressed="false" title="冻结或恢复实时画面 (Q)" aria-keyshortcuts="Q"><span>冻结</span><kbd>Q</kbd></button>
+   <div class="boardInfo">
+    <button id="scan" data-i="scan" title="重新识别棋盘 (空格)" aria-keyshortcuts="Space">识别<kbd>空格</kbd></button>
+    <button id="bucketStatus" title="棋盘信息与网格校准"></button>
+   </div>
+   <button id="fillAll" data-i="fill" title="按边框填满空格 (A)" aria-keyshortcuts="A">填满<kbd>A</kbd></button>
+   <button id="borderMode" data-i="border" title="切换边框模式 (W)" aria-keyshortcuts="W" aria-pressed="false">划边<kbd>W</kbd></button>
+   <button id="eraseCell" title="擦除填色 · 右键切换" data-i="eraser" aria-pressed="false">橡皮擦<kbd>右键</kbd></button>
+   <button id="paint" title="填色与透明度" aria-expanded="false" aria-keyshortcuts="Tab"><span id="dot"></span><span>颜色</span><kbd>Tab</kbd></button>
+   <button id="sendSolution" data-i="send" title="发送当前解法，不重新识别 (E)" aria-keyshortcuts="E">发送<kbd>E</kbd></button>
+  </div>
+  <div class="commonRow" role="group" aria-label="通用工具">
+   <button id="undo" title="撤销 (Z)" aria-keyshortcuts="Z Control+Z" data-i="undo">撤销<kbd>Z</kbd></button>
+   <button id="clear" title="清空笔迹、填色和边框 (R) · 可撤销" aria-keyshortcuts="R" data-i="clear">清空<kbd>R</kbd></button>
+   <button id="full" title="全屏 (F)" aria-keyshortcuts="F" data-i="full"><span>全屏</span><kbd>F</kbd></button>
+   <button id="fold" title="最小化工具栏 (H)" aria-keyshortcuts="H" data-i="fold">最小化<kbd>H</kbd></button>
+  </div>
+ </div>
+ <button id="folded" title="展开工具栏 (H)" hidden data-i="pen"></button>
+ <div id="options" hidden>
+  <section id="colorOptions" hidden aria-label="填色设置">
+   <div class="caption"><span>颜色<span class="keyHint"> · Tab 换色</span></span><span id="bucketName"></span></div>
+   <div id="bucketPalette" role="radiogroup" aria-label="填色颜色"></div>
+   <label class="caption" for="opacity">填色不透明度 <output id="opacityValue">30%</output></label>
+   <input id="opacity" type="range" min="0" max="100" step="1" value="30">
+  </section>
+  <section id="bucketOptions" hidden aria-label="棋盘详情">
+   <div class="caption"><strong>棋盘详情</strong><span id="bucketCount"></span></div>
+   <p class="hint" id="manualHint" hidden>识别失败，请填写列数和行数，再点「手动框选」。</p>
+   <div class="row"><label>列 <input type="number" id="gridCols" min="1" max="32" placeholder="列"></label><label>行 <input type="number" id="gridRows" min="1" max="32" placeholder="行"></label><button id="boxGrid">手动框选</button></div>
+   <button id="adjustMask" class="wide">修正空洞</button>
+  </section>
+  <section id="colors" hidden aria-label="画笔粗细">
+   <label class="caption" for="width">画笔粗细 <span id="sample"></span><output id="value"></output></label>
+   <input type="range" min="2" max="18" step="2" value="6" id="width">
+  </section>
+  <button class="wide" id="leave">退出房间</button>
+ </div>
+</div>
+<div id="notice" role="status" hidden></div>
+<section id="waiting"><div><strong>同桌 <em> / 远程画板</em></strong><h1 id="status">加入同桌</h1><p id="hint">申请后，把四位核对码告诉房主。房主允许后即可看画面、做标注。</p><div id="checkPanel" hidden>
+<p id="checkResult" role="status" hidden></p>
+<button id="joinAfter" hidden>申请加入</button><button id="checkDirect" hidden>测试连接</button>
+</div><button id="again" hidden>重新连接</button></div></section><link rel="stylesheet" href="/link.css"><script src="/link.js"></script><script src="/ice-report.js"></script><script src="/diagnosis.js"></script><script src="/ink.js"></script><script src="/grid.js"></script><script src="/borders.js"></script><script src="/bucket.js"></script><script src="/fill-ui.js"></script><script src="/viewer.js"></script></html>

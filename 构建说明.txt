@@ -1,0 +1,1 @@
+﻿同桌 0.3.4。Windows x64 环境需要 Node.js、npm、PowerShell、Windows .NET Framework 编译器和 tar.exe。在 source 目录下运行 .\build.ps1，下载并校验依赖，生成 outputs\同桌.exe 和 outputs\配套\同桌网络诊断.exe。

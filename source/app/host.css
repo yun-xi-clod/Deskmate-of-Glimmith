@@ -1,0 +1,54 @@
+:root{color-scheme:dark;font:14px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;background:#131719;color:#f1f5f4}
+#routes{color:#9ff3cf}details label{margin-top:14px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#19332f,transparent 48%);min-height:100vh}
+[hidden]{display:none!important}
+header,.line,#ask{display:flex;align-items:center;gap:12px}
+header{padding:17px 6%;border-bottom:1px solid #ffffff12}
+b{font-size:21px;letter-spacing:1px}small{font-size:13px;color:#a2b2b2;margin-left:6px}
+#state{margin-left:auto;color:#b0f3da;font-size:13px}#state:before{content:"";display:inline-block;width:7px;height:7px;border-radius:100%;background:#88f0c5;margin-right:8px}
+main{max-width:750px;margin:auto;padding:24px 5% 12px}
+h1,h2,p{margin:0}h1{font-size:27px;letter-spacing:1px}p{color:#a6b6b8;font-size:13px;margin-top:6px}
+article,#ask{background:#1c2225;border-radius:17px;border:1px solid #ffffff14;padding:19px 22px;margin:20px 0}
+button,input,select{height:41px;border-radius:10px;font:inherit;color:#eff6f4;border:1px solid #ffffff18;padding:0 14px;min-width:0}
+button{background:#30393e;cursor:pointer;white-space:nowrap}button:hover{filter:brightness(1.18)}button:disabled{opacity:.5;cursor:default}
+select,input{display:block;background:#14191c;width:100%;text-overflow:ellipsis}input:focus,select:focus{outline:1px solid #99eacc}
+label{display:block;font-size:13px;font-weight:500;color:#d7e1e0;margin-bottom:7px}
+.primary{background:#9ff3cf;color:#0c352a;font-weight:600;border-color:transparent}
+#create{width:100%;font-size:16px;height:47px}.foot{text-align:center;margin-top:13px;font-size:12px}
+details{border-top:1px solid #ffffff12;margin-top:14px;padding-top:12px}details input{margin-top:8px}
+summary{color:#bac9c9;cursor:pointer;font-size:13px}
+#msg{color:#ffd596;white-space:pre-line;overflow-wrap:anywhere}
+h2{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#liveQuality{margin-left:auto;width:auto;flex:none;height:36px;padding:0 10px;color:#aaf4d9;background:#19332f;border-color:#9ff3cf40;cursor:pointer}
+#liveQuality:disabled{opacity:.6;cursor:wait}
+#stop{color:#ffbdb6;background:#472f30;height:36px}
+.preview{padding:0;position:relative;overflow:hidden;background:#0c0e0f;margin:14px 0}
+video{width:100%;height:clamp(175px,36vh,380px);display:block;object-fit:contain}
+#stats{position:absolute;bottom:10px;left:12px;background:#111718de;border-radius:8px;padding:5px 10px;font-size:12px}
+#ask{margin:12px 0;padding:13px 15px}#ask div{flex:1}strong{color:#9ff3cf;font-size:19px;letter-spacing:3px}#ask p{margin:0}
+#polarReady{justify-content:space-between;color:#9ff3cf;font-size:13px}#forgetPolar{height:30px;font-size:12px}#polarAuth label{margin-top:14px}#routes{overflow-wrap:anywhere}
+
+button{display:inline-flex;align-items:center;justify-content:center;line-height:1;flex:0 0 auto}
+.line>input,.line>#source{flex:1;width:0}
+#copy{min-width:96px}
+#renew{min-width:82px}
+#clear{background:#253735;color:#b9f8df;gap:14px}
+kbd{font:12px "Segoe UI",sans-serif;border-radius:5px;padding:2px 7px;background:#0e1b1b99;color:#b8cec6}
+#polarReady{margin-top:12px}
+#actions{float:right;position:relative;z-index:1;margin-left:12px}
+#diagnostics{margin-top:10px;padding-top:8px}
+#live:has(#actions:not([hidden])) #diagnostics{margin-top:0;padding:0;border:none}
+#diagnostics p{clear:both}#msg{clear:both}
+#diagnostics summary{display:flex;align-items:center;gap:8px;width:max-content;height:41px}
+#diagnostics summary::before{content:"▸";color:#9ff3cf}
+#diagnostics[open] summary::before{transform:rotate(90deg)}
+#live #title{min-width:0}
+#live video{height:clamp(145px,34vh,390px)}
+@media(max-height:600px){main{padding-top:14px}header{padding-block:11px}}
+
+#qrInvite{position:relative;flex:none}
+#qrButton{gap:7px;padding-inline:12px}
+#qrButton[aria-expanded=true]{color:#9ff3cf;border-color:#9ff3cf80;background:#1c3830}
+#qrPanel{position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:3;text-align:center;padding:6px 6px 12px;background:#fff;border-radius:14px;color:#19332f;font-weight:600;box-shadow:0 8px 30px #0007;pointer-events:none}
+#qrPanel::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:white}
+#qrCode{display:block;image-rendering:pixelated}

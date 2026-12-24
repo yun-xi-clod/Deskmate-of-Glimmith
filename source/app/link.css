@@ -1,0 +1,28 @@
+#latency{--accent:#a0f6cd;position:absolute;z-index:4;box-sizing:border-box;width:224px;height:92px;white-space:pre;pointer-events:auto;background:#0f181dd6;color:#edf5f4;border:1px solid #ffffff24;border-radius:14px;padding:7px 10px;font:500 13px/23px "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;user-select:none;touch-action:none;cursor:grab}
+#latency[hidden]{display:none}
+#latency.frozen{--accent:#a6d9ff}
+#latency .netline{display:flex;align-items:center;gap:3px;height:28px;margin-bottom:2px}
+#latency b,#latency strong{color:var(--accent);font-weight:700;font-size:15px}
+#latency strong{margin:0 auto 0 5px;color:white}
+#latency b::before{content:"";display:inline-block;height:7px;width:7px;border-radius:50%;background:currentColor;vertical-align:2px;margin-right:5px}
+#latency .netquality{font-size:12px;color:#dde6e7}
+#latency button{pointer-events:auto;cursor:pointer;display:grid;place-items:center;padding:0;background:#ffffff14;color:#fff;border:0;border-radius:6px;width:25px;min-width:25px;height:25px;margin:0}
+#latency button:hover{background:#ffffff36}
+#latency svg{height:17px;width:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7}
+#latency button[aria-pressed=true]{background:#acf5da;color:#113c33}
+#latency .pin svg{transform:rotate(35deg)}
+#latency.locked{pointer-events:none;cursor:default}
+#latency button:disabled{pointer-events:none;background:#ffffff0a;color:#878f94;opacity:.56}
+#latency.mini{padding:0;width:40px;height:40px;border-radius:50%;background:#111e2499;overflow:hidden}
+#latency.mini>:not(.netline),#latency.mini .netline>:not(.miniToggle){display:none}
+#latency.mini .netline{height:38px}
+#latency.mini .miniToggle{width:38px;height:38px;border-radius:50%;color:var(--accent);background:transparent}
+#latency.mini:hover{background:#111e24e0}
+body.desktop{margin:0;overflow:hidden}
+.desktop #latency{inset:0;width:100%;height:100%}
+.desktop #latency:not(.locked):not(.mini){-webkit-app-region:drag}
+.desktop #latency button{-webkit-app-region:no-drag}
+#alerts{display:flex;flex-direction:column;align-items:center;gap:7px;padding-top:4px;pointer-events:none}
+#alerts div{box-sizing:border-box;background:#373c44db;border:1px solid #ffffff21;border-radius:6px;color:white;font:500 16px/46px "Microsoft YaHei UI",sans-serif;text-align:center;min-width:238px;padding:0 28px;animation:depart .32s 1s both;user-select:none}
+@keyframes depart{from{opacity:1}to{opacity:0}}
+@media(pointer:coarse){body:not(.desktop) #latency button{height:32px;min-width:32px}body:not(.desktop) #latency:not(.mini){height:96px}}

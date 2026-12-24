@@ -1,0 +1,11 @@
+{
+  "name": "tongzhuo",
+  "productName": "同桌",
+  "version": "0.3.4",
+  "main": "main.js",
+  "dependencies": {
+    "koffi": "3.5.1",
+    "qrcode-generator": "1.4.4",
+    "ws": "8.23.4"
+  }
+}

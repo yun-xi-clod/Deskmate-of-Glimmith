@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; media-src 'self' blob:">
+<title>同桌 · 双人解谜</title><link rel="stylesheet" href="host.css">
+<header>
+<svg width="39" height="39" viewBox="0 0 40 40" fill="none"><rect width="40" height="40" rx="12" fill="#a3f5d2"/><path d="M9 25L19 10l4 6m8 0L21 31l-4-6" stroke="#0e3532" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="30" r="2" fill="#0e3532"/><circle cx="29" cy="10" r="2" fill="#0e3532"/></svg>
+<div><b>同桌</b> <small>双人解谜</small></div><span id="state">准备就绪</span></header>
+<main>
+<section id="setup">
+<h1>共享游戏窗口</h1>
+<p>默认 2K · 120 帧，可在共享时切换画质。</p>
+<article>
+<label for="source">游戏窗口</label>
+<div class="line"><select id="source"></select><button id="refresh">刷新</button></div>
+<div id="polarAuth" hidden><label for="cpToken">首次使用，粘贴 cpolar 后台「验证」页的 Authtoken</label>
+<div class="line"><input type="password" spellcheck="false" id="cpToken" autocomplete="off" maxlength="580" placeholder="仅在本机加密保存"><button id="cpSite">获取令牌 ↗</button></div></div>
+<details id="advanced" hidden><summary>连接设置</summary>
+<div class="line" id="polarReady"><span>已绑定 cpolar</span><button id="forgetPolar">清除令牌并重新绑定</button></div>
+</details>
+</article>
+<button class="primary" id="create">开始共享</button>
+<p class="foot">cpolar 提供邀请页面和信令。画面与标注通过 P2P 直连传输。</p>
+</section>
+<section id="live" hidden>
+<div class="line heading"><h2 id="title">共享预览</h2>
+<select id="liveQuality" aria-label="切换共享画质与帧率" title="切换画质，朋友无需重新加入" disabled></select>
+<button id="stop">结束共享</button></div>
+<article class="preview"><video autoplay muted playsinline></video><span id="stats">本机预览</span></article>
+<div id="invite"><label for="url">邀请链接</label><div class="line"><input id="url" readonly placeholder="正在准备邀请链接…">
+ <div id="qrInvite" hidden>
+  <button id="qrButton" aria-label="显示邀请二维码" aria-controls="qrPanel" aria-expanded="false"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1h5v5H1z M10 1h5v5h-5z M1 10h5v5H1z M10 9v3h3v3 M15 9v2 M9 15h2"/></svg>扫码</button>
+  <div id="qrPanel" hidden><canvas width="0" height="0" id="qrCode" role="img" aria-label="本次邀请链接二维码"></canvas>手机扫码加入</div>
+ </div>
+ <button id="copy" class="primary" disabled>复制链接</button><button id="renew" hidden title="生成新的邀请链接，原链接将失效">换链接</button></div><p>只发给信任的朋友。朋友点「申请加入」后，请核对四位数字。允许后 8 秒仍未显示画面，朋友可点「测试连接」。</p></div>
+<div id="ask" hidden><div>朋友申请加入　<strong id="code"></strong><p>请与朋友核对这四位数字后再允许。</p></div><button id="reject">拒绝</button><button id="approve" class="primary">允许加入</button></div>
+<div class="line" id="actions" hidden><button id="clear">清空画板 <kbd id="keys">Alt + Shift + C</kbd></button></div>
+<details id="diagnostics" hidden><summary>连接详情</summary>
+<p id="routes" hidden></p><p id="iceChecks" hidden></p><p id="adapterPath"></p><p id="latencyReport"></p><p id="detail"></p></details>
+</section>
+<p id="msg" role="status"></p>
+</main>
+<script src="borders.js"></script><script src="bucket.js"></script><script src="cadence.js"></script><script src="ice-report.js"></script><script src="node_modules/qrcode-generator/qrcode.js"></script><script src="host.js"></script></html>
